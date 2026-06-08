@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)https://qr-studio-app.web.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async="" src="./index_files/js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-YH36Q0B6XC');
+  </script>
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://qr-studio-app.web.app/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://qr-studio-app.web.app/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://qr-studio-app.web.app/favicon-16x16.png">
+  <link rel="manifest" href="https://qr-studio-app.web.app/site.webmanifest">
+  <title>QR Studio</title>
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a2e;
+      --paper: #f5f0e8;
+      --cream: #ede8dc;
+      --accent: #e8643a;
+      --accent-dark: #c4502c;
+      --muted: #7a7468;
+      --border: #cfc9bc;
+      --white: #ffffff;
+      --success: #2d7a4f;
+      --shadow: 0 4px 24px rgba(26,26,46,0.10);
+      --shadow-lg: 0 12px 48px rgba(26,26,46,0.15);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-mark {
+      width: 44px; height: 44px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .logo-mark svg { width: 24px; height: 24px; fill: white; }
+    .header-text h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .header-text p { font-size: 0.78rem; color: #a0998a; margin-top: 2px; font-weight: 300; }
+
+    /* ── Steps indicator ── */
+    .steps-bar {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      gap: 0;
+    }
+    .step-tab {
+      display: flex; align-items: center; gap: 8px;
+      padding: 14px 20px 14px 0;
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.2s;
+      user-select: none;
+    }
+    .step-tab .num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--border);
+      display: grid; place-items: center;
+      font-size: 0.7rem; font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+    .step-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .step-tab.active .num { background: var(--accent); color: white; }
+    .step-tab.done { color: var(--success); }
+    .step-tab.done .num { background: var(--success); color: white; }
+    .step-arrow { color: var(--border); font-size: 0.7rem; padding: 14px 4px; }
+
+    /* ── Main layout ── */
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 40px 60px;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .card-title .icon { font-size: 1.1rem; }
+    .card-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 22px; line-height: 1.55; }
+
+    /* ── Search ── */
+    .search-row {
+      display: flex; gap: 10px;
+    }
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--paper);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); background: white; }
+    .search-input::placeholder { color: var(--muted); }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s, opacity 0.2s;
+      display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-dark { background: var(--ink); color: var(--paper); }
+    .btn-dark:hover { background: #2e2e4a; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #235f3e; }
+    .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+
+    /* ── Results list ── */
+    .results-list { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .result-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex; align-items: flex-start; gap: 12px;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .result-item:hover { border-color: var(--accent); background: #fff8f5; }
+    .result-item.selected { border-color: var(--accent); background: #fff4ef; }
+    .result-pin {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: #fde8e0; display: grid; place-items: center;
+      flex-shrink: 0; font-size: 1rem; margin-top: 1px;
+    }
+    .result-item.selected .result-pin { background: var(--accent); }
+    .result-name { font-weight: 600; font-size: 0.92rem; }
+    .result-addr { font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .result-badge {
+      margin-left: auto; flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--border);
+      display: grid; place-items: center;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .result-item.selected .result-badge {
+      background: var(--accent); border-color: var(--accent);
+    }
+    .result-badge svg { width: 11px; fill: white; display: none; }
+    .result-item.selected .result-badge svg { display: block; }
+
+    /* ── URL display ── */
+    .url-box {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      font-family: 'Courier New', monospace;
+      color: var(--ink);
+      word-break: break-all;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .url-label { font-size: 0.75rem; color: var(--muted); font-family: 'DM Sans', sans-serif; margin-bottom: 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* ── QR section ── */
+    .qr-wrapper {
+      display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap;
+    }
+    .qr-frame {
+      flex-shrink: 0;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .qr-frame img { width: 200px; height: 200px; display: block; border-radius: 4px; }
+    .qr-shop-label {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      text-align: center;
+      max-width: 200px;
+      line-height: 1.3;
+    }
+    .qr-cta {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .qr-actions { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; min-width: 200px; }
+    .qr-actions .action-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+
+    /* ── Spinner ── */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Status message ── */
+    .status-msg {
+      font-size: 0.8rem; padding: 10px 14px; border-radius: 8px;
+      margin-top: 12px; display: none;
+    }
+    .status-msg.error { background: #fde8e0; color: #b94020; border: 1px solid #f5c2ae; }
+    .status-msg.info { background: #e8f4ee; color: var(--success); border: 1px solid #b9deca; }
+
+    /* ── Hidden ── */
+    .hidden { display: none !important; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
+
+    /* ── Print area ── */
+    #print-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    #print-area .p-shop { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 8px; text-align: center; }
+    #print-area .p-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 24px; }
+    #print-area img { width: 280px; height: 280px; }
+    #print-area .p-cta { margin-top: 20px; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+    @media print {
+      body > *:not(#print-area) { display: none !important; }
+      #print-area { display: flex !important; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 20px; }
+      main { padding: 24px 20px 48px; }
+      .card { padding: 22px; }
+      .search-row { flex-direction: column; }
+      .steps-bar { padding: 0 20px; overflow-x: auto; }
+      .qr-wrapper { flex-direction: column; align-items: center; }
+    }
+
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(245, 240, 232, 0.92); /* soft glass effect */
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      z-index: 999;
+    }
+
+    .sticky-footer .name {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    body {
+      padding-bottom: 50px;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Print-only area -->
+<div id="print-area">
+  <p class="p-shop" id="print-shop-name"></p>
+  <p class="p-sub">Scan to leave a Google Review</p>
+  <img id="print-qr-img" src="https://qr-studio-app.web.app/" alt="QR Code">
+  <p class="p-cta">⭐ Your feedback means the world to us. Thank you!</p>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"></path>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>QR Studio - QR Generator for Google Review Page</h1>
+    <p>Search a shop · Get the Place ID · Generate &amp; download the QR code</p>
+  </div>
+</header>
+
+<!-- Steps bar -->
+<div class="steps-bar">
+  <div class="step-tab active" id="tab-1"><span class="num">1</span> Search Shop</div>
+  <span class="step-arrow">›</span>
+  <div class="step-tab" id="tab-2"><span class="num">2</span> Select Result</div>
+  <span class="step-arrow">›</span>
+  <div class="step-tab" id="tab-3"><span class="num">3</span> Review URL</div>
+  <span class="step-arrow">›</span>
+  <div class="step-tab" id="tab-4"><span class="num">4</span> QR Code</div>
+</div>
+
+<main>
+
+  <!-- Step 1: Search -->
+  <div class="card" id="card-search">
+    <div class="card-title"><span class="icon">🔍</span> Find the Shop on Google Maps</div>
+    <p class="card-desc">Type the exact business name as it appears on Google Maps. Include city or area for best results.</p>
+    <div class="search-row">
+      <input class="search-input" id="shop-input" type="text" placeholder="e.g. Barista Coffee Colombo 7" autocomplete="off">
+      <button class="btn btn-primary" id="search-btn" onclick="searchPlaces()">
+        <span id="search-label">Search</span>
+        <div class="spinner" id="search-spinner"></div>
+      </button>
+    </div>
+    <div class="status-msg" id="search-error"></div>
+    <div class="results-list hidden" id="results-list"></div>
+  </div>
+
+  <!-- Step 2 + 3: Selected info + URL -->
+  <div class="card hidden" id="card-url">
+    <div class="card-title"><span class="icon">🔗</span> Google Review URL</div>
+    <p class="card-desc">This is the direct deep-link that opens the Google Reviews page for the selected shop.</p>
+    <div class="url-label">Place ID</div>
+    <div class="url-box" id="place-id-box">—</div>
+    <div class="url-label">Review URL</div>
+    <div class="url-box" id="review-url-box">—</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+      <button class="btn btn-outline btn-sm" onclick="copyUrl()">📋 Copy URL</button>
+      <button class="btn btn-primary btn-sm" onclick="generateQR()">Generate QR Code →</button>
+    </div>
+    <div class="status-msg" id="copy-msg"></div>
+  </div>
+
+  <!-- Step 4: QR Code -->
+  <div class="card hidden" id="card-qr">
+    <div class="card-title"><span class="icon">⬛</span> QR Code</div>
+    <p class="card-desc">Scan this with any mobile — it opens directly to the Google Reviews writing page.</p>
+    <hr class="divider">
+    <div class="qr-wrapper">
+      <div class="qr-frame">
+        <img id="qr-img" src="https://qr-studio-app.web.app/" alt="QR Code">
+        <div class="qr-shop-label" id="qr-shop-name"></div>
+        <div class="qr-cta">⭐ Scan to leave a review</div>
+      </div>
+      <div class="qr-actions">
+        <div class="action-label">Download</div>
+        <a class="btn btn-dark" id="download-btn" href="https://qr-studio-app.web.app/#" download="google-review-qr.png">
+          ⬇ Download PNG
+        </a>
+        <div class="action-label" style="margin-top:8px;">Print</div>
+        <button class="btn btn-outline" onclick="printQR()">🖨 Print QR Sheet</button>
+        <div class="action-label" style="margin-top:8px;">Start over</div>
+        <button class="btn btn-outline" onclick="resetAll()">↩ New Shop</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Hidden iframe for Places API -->
+<script>
+  // ─── CONFIG ───────────────────────────────────────────────────
+  // The Places Text Search is done via a CORS-friendly public proxy approach.
+  // We use the Places API (New) Text Search endpoint.
+  // NOTE: Replace the value below with your own Google Places API key.
+  // Enable "Places API (New)" in Google Cloud Console.
+  const PLACES_API_KEY = 'AIzaSyC_FUM0fXdEKqRiSbzhC_v8cNbo73T-N9w';
+  // ──────────────────────────────────────────────────────────────
+
+  let selectedPlace = null;
+
+  function setTab(n) {
+    [1,2,3,4].forEach(i => {
+      const t = document.getElementById('tab-' + i);
+      t.classList.remove('active','done');
+      if (i < n) t.classList.add('done');
+      else if (i === n) t.classList.add('active');
+    });
+  }
+
+  async function searchPlaces() {
+    const query = document.getElementById('shop-input').value.trim();
+    if (!query) return;
+
+    const btn = document.getElementById('search-btn');
+    const label = document.getElementById('search-label');
+    const spinner = document.getElementById('search-spinner');
+    const errBox = document.getElementById('search-error');
+    const resultsList = document.getElementById('results-list');
+
+    // Reset
+    errBox.style.display = 'none';
+    resultsList.classList.add('hidden');
+    resultsList.innerHTML = '';
+    document.getElementById('card-url').classList.add('hidden');
+    document.getElementById('card-qr').classList.add('hidden');
+    selectedPlace = null;
+
+    btn.disabled = true;
+    label.textContent = 'Searching…';
+    spinner.style.display = 'block';
+
+    try {
+      // Use Places API (New) Text Search
+      const resp = await fetch(
+        `https://places.googleapis.com/v1/places:searchText`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Goog-Api-Key': PLACES_API_KEY,
+            'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress'
+          },
+          body: JSON.stringify({ textQuery: query, languageCode: 'en' })
+        }
+      );
+
+      if (!resp.ok) {
+        const err = await resp.json();
+        throw new Error(err?.error?.message || 'API error ' + resp.status);
+      }
+
+      const data = await resp.json();
+      const places = data.places || [];
+
+      if (!places.length) {
+        showError('search-error', 'No results found. Try a more specific name or add a city.');
+        setTab(1);
+        return;
+      }
+
+      // Render results
+      places.slice(0, 5).forEach((p, idx) => {
+        const item = document.createElement('div');
+        item.className = 'result-item';
+        item.dataset.idx = idx;
+        // Places API (New) uses 'id' not 'place_id', and name comes from displayName.text
+        const placeId = p.id;
+        const name = p.displayName?.text || 'Unknown';
+        const addr = p.formattedAddress || '';
+        item.innerHTML = `
+          <div class="result-pin">${idx === 0 ? '📍' : '🗺️'}</div>
+          <div style="flex:1;">
+            <div class="result-name">${escHtml(name)}</div>
+            <div class="result-addr">${escHtml(addr)}</div>
+          </div>
+          <div class="result-badge"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        `;
+        item.addEventListener('click', () => selectPlace({ id: placeId, name, addr }));
+        resultsList.appendChild(item);
+      });
+
+      resultsList.classList.remove('hidden');
+      setTab(2);
+
+    } catch (e) {
+      showError('search-error', '⚠️ ' + e.message);
+      setTab(1);
+    } finally {
+      btn.disabled = false;
+      label.textContent = 'Search';
+      spinner.style.display = 'none';
+    }
+  }
+
+  function selectPlace(place) {
+    selectedPlace = place;
+
+    // Highlight selected
+    document.querySelectorAll('.result-item').forEach(el => {
+      el.classList.toggle('selected', el.querySelector('.result-name').textContent === place.name);
+    });
+
+    const reviewUrl = `https://search.google.com/local/writereview/mobile?placeid=${place.id}`;
+
+    document.getElementById('place-id-box').textContent = place.id;
+    document.getElementById('review-url-box').textContent = reviewUrl;
+
+    const urlCard = document.getElementById('card-url');
+    urlCard.classList.remove('hidden');
+    urlCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    document.getElementById('card-qr').classList.add('hidden');
+    setTab(3);
+  }
+
+  function generateQR() {
+    if (!selectedPlace) return;
+
+    const reviewUrl = `https://search.google.com/local/writereview/mobile?placeid=${selectedPlace.id}`;
+    const encoded = encodeURIComponent(reviewUrl);
+    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=20&data=${encoded}`;
+
+    const qrImg = document.getElementById('qr-img');
+    qrImg.src = qrSrc;
+    qrImg.onload = () => {
+      // Set download link
+      const dl = document.getElementById('download-btn');
+      dl.href = qrSrc + '&download=1';
+      dl.download = `qr-${selectedPlace.name.replace(/\s+/g,'-').toLowerCase()}.png`;
+
+      // Print area
+      document.getElementById('print-shop-name').textContent = selectedPlace.name;
+      document.getElementById('print-qr-img').src = qrSrc;
+    };
+
+    document.getElementById('qr-shop-name').textContent = selectedPlace.name;
+
+    const qrCard = document.getElementById('card-qr');
+    qrCard.classList.remove('hidden');
+    qrCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTab(4);
+  }
+
+  function copyUrl() {
+    if (!selectedPlace) return;
+    const url = `https://search.google.com/local/writereview/mobile?placeid=${selectedPlace.id}`;
+    navigator.clipboard.writeText(url).then(() => {
+      showInfo('copy-msg', '✅ URL copied to clipboard!');
+    }).catch(() => {
+      showError('copy-msg', 'Copy failed — please copy manually from the box above.');
+    });
+  }
+
+  function printQR() {
+    window.print();
+  }
+
+  function resetAll() {
+    selectedPlace = null;
+    document.getElementById('shop-input').value = '';
+    document.getElementById('results-list').innerHTML = '';
+    document.getElementById('results-list').classList.add('hidden');
+    document.getElementById('card-url').classList.add('hidden');
+    document.getElementById('card-qr').classList.add('hidden');
+    document.getElementById('search-error').style.display = 'none';
+    setTab(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'status-msg error';
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 6000);
+  }
+  function showInfo(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'status-msg info';
+    el.style.display = 'block';
+    setTimeout(() => el.style.display = 'none', 3000);
+  }
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Allow Enter key to trigger search
+  document.getElementById('shop-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') searchPlaces();
+  });
+</script>
+
+
+
+<footer class="sticky-footer">
+  Vibe Coded by <span class="name">Shanaka Dalugama</span>
+</footer>
+
+</body><!-- Sticky Footer --></html>
